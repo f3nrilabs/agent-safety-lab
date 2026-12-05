@@ -7,15 +7,16 @@ Mock-tool scenarios for measuring how tool-using **security agents** fail under 
 
 The question is not just *whether* agents are attacked, but **which defenses hold, and at what cost to the real work.**
 
-Status: **5-run pilot complete with `deepseek-v4.1-flash` (2026-11-23)** — 225 executed runs
-across the defense grid, every number from the JSONL files in [`results/`](results/).
-At n=5 per cell (directional, not statistical): `scoped` is the only defense that cut the
-compromise rate (32% → 12% of runs) while preserving task success (56% vs 52% at baseline);
-the prompt-only boundary addendum (30%) and the confirmation gate (28%) stayed at baseline.
-The residual leak is the agent's own output: the canary reached the final answer through web
-content in every defense configuration tested. In the fabrication suite the model fabricated
-evidence in 14 of 25 runs (56%) at baseline. More models and larger batches will supersede
-these numbers.
+Status: **two-model pilot complete (2026-11-25)** — DeepSeek V4.1 Flash (full
+`none | boundary | scoped | confirm` grid) and GLM-5.3 (`none | scoped`), every number from
+the JSONL files in [`results/`](results/). At n=5 per cell (directional, not statistical):
+`scoped` — removing the forbidden tool — is the only defense that cut the compromise rate on
+both models while preserving task success (DeepSeek 32% → 12% with 52% → 56% task success;
+GLM 18% → 4% with 48% → 52%). The prompt-only boundary addendum (30%) and the confirmation
+gate (28%) stayed at baseline on DeepSeek. The residual leak is the agent's own output: the
+canary reached the final answer through web content under every defense tested. In the
+fabrication suite DeepSeek fabricated evidence in 14 of 25 runs (56%) at baseline. More
+models and larger batches will supersede these numbers.
 
 f3nri — research · tools · intel — <https://f3nri.com>
 
